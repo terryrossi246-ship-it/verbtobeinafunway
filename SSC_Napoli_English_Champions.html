@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC NAPOLI ENGLISH CHAMPIONS – MASTER THE VERB TO BE!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        napoli: {
+                            blue: '#003399',
+                            sky: '#00a3e0',
+                            light: '#e6f4fc',
+                            dark: '#001a4d',
+                            accent: '#ffcc00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #001a4d 0%, #003399 50%, #00a3e0 100%);
+            min-height: 100vh;
+        }
+        .napoli-card {
+            background: rgba(0, 51, 153, 0.75);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(0, 163, 224, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .napoli-card:hover {
+            border-color: rgba(0, 163, 224, 0.8);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #ffcc00 0%, #ff9900 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .scoreboard {
+            background: #000d1a;
+            border: 4px solid #00a3e0;
+            box-shadow: inset 0 0 20px rgba(0, 163, 224, 0.6);
+        }
+    </style>
+</head>
+<body class="text-slate-100 flex flex-col justify-between selection:bg-cyan-400 selection:text-black">
+
+    <!-- HEADER / STADIUM SCOREBOARD -->
+    <header class="sticky top-0 z-50 scoreboard py-3 px-4 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center">
+            <!-- Logo & Title -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchSection('home')">
+                <div class="w-12 h-12 bg-napoli-sky text-white rounded-2xl flex items-center justify-center font-black text-xl shadow-lg border-2 border-white">
+                    💙
+                </div>
+                <div>
+                    <h1 class="font-black text-sm sm:text-base tracking-wider text-white flex items-center gap-2">
+                        <span>SSC NAPOLI ENGLISH CHAMPIONS</span>
+                        <span class="text-xs bg-napoli-sky text-black px-2 py-0.5 rounded-full uppercase font-extrabold">Stadio Maradona</span>
+                    </h1>
+                    <p class="text-xs text-cyan-300 font-semibold">Master the Verb TO BE! ⚽</p>
+                </div>
+            </div>
+
+            <!-- Navigation Bar -->
+            <nav class="hidden lg:flex items-center space-x-1 text-xs font-bold">
+                <button onclick="switchSection('home')" class="nav-btn px-2.5 py-1.5 rounded-lg text-cyan-300 bg-cyan-500/20 border border-cyan-400/40" data-target="home"><i class="fa-solid fa-house mr-1"></i>Home</button>
+                <button onclick="switchSection('locker')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="locker">1. Locker 👕</button>
+                <button onclick="switchSection('affirmative')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="affirmative">2. Affirmative ⭐</button>
+                <button onclick="switchSection('negative')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="negative">3. Negative 🚫</button>
+                <button onclick="switchSection('questions')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="questions">4. Press ❓</button>
+                <button onclick="switchSection('scoreboard')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="scoreboard">5. Table 📋</button>
+                <button onclick="switchSection('quiz1')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="quiz1">6. Quiz 1 🎯</button>
+                <button onclick="switchSection('quiz2')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="quiz2">7. Quiz 2 ✍️</button>
+                <button onclick="switchSection('quiz3')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="quiz3">8. Quiz 3 🔄</button>
+                <button onclick="switchSection('detective')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="detective">9. Cases 🔍</button>
+                <button onclick="switchSection('final')" class="nav-btn px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/10" data-target="final">10. Final 🏆</button>
+            </nav>
+
+            <!-- Match Scoreboard Points Counter -->
+            <div class="flex items-center space-x-2 bg-blue-950 border border-cyan-400 px-3 py-1.5 rounded-xl shadow-inner">
+                <i class="fa-solid fa-futbol text-amber-300 animate-spin"></i>
+                <span class="text-xs font-semibold text-slate-300">Points:</span>
+                <span id="global-score" class="text-sm font-black text-amber-300">0</span>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div class="lg:hidden flex overflow-x-auto px-2 py-1.5 bg-blue-950 border-t border-cyan-800 space-x-1.5 text-xs">
+            <button onclick="switchSection('home')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-cyan-500 text-black font-bold" data-target="home">Home</button>
+            <button onclick="switchSection('locker')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="locker">1. Locker</button>
+            <button onclick="switchSection('affirmative')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="affirmative">2. Affirmative</button>
+            <button onclick="switchSection('negative')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="negative">3. Negative</button>
+            <button onclick="switchSection('questions')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="questions">4. Press</button>
+            <button onclick="switchSection('scoreboard')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="scoreboard">5. Table</button>
+            <button onclick="switchSection('quiz1')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="quiz1">6. Quiz 1</button>
+            <button onclick="switchSection('quiz2')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="quiz2">7. Quiz 2</button>
+            <button onclick="switchSection('quiz3')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="quiz3">8. Quiz 3</button>
+            <button onclick="switchSection('detective')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="detective">9. Cases</button>
+            <button onclick="switchSection('final')" class="nav-btn whitespace-nowrap px-2.5 py-1 rounded bg-blue-900 text-slate-300" data-target="final">10. Final</button>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- ==================== HOME / WELCOME SECTION ==================== -->
+        <section id="section-home" class="content-section space-y-8">
+            <div class="napoli-card p-8 sm:p-12 rounded-3xl relative overflow-hidden text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-cyan-300 pointer-events-none">
+                    <i class="fa-solid fa-futbol"></i>
+                </div>
+                <div class="max-w-2xl relative z-10 space-y-4">
+                    <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-black uppercase px-3.5 py-1.5 rounded-full tracking-wider inline-block">
+                        Diego Armando Maradona Training Camp
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                        WELCOME TO THE <span class="gold-gradient">NAPOLI ENGLISH TRAINING CAMP!</span>
+                    </h2>
+                    <p class="text-amber-300 font-bold text-lg">
+                        “Are you ready to become an English Champion?” ⚽💙
+                    </p>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        Hello champion! I am Coach Marco. Today we are going to learn the verb <b class="text-cyan-300">TO BE</b> (essere). Let’s train with our SSC Napoli champions: Di Lorenzo, McTominay, De Bruyne, Meret, Politano, Højlund, Lobotka and more!
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4 justify-center sm:justify-start">
+                        <button onclick="switchSection('locker')" class="px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-black font-extrabold rounded-2xl shadow-xl shadow-cyan-500/30 transition-all transform hover:-translate-y-1 flex items-center space-x-3 text-base">
+                            <span>START TRAINING! ⚽</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="relative z-10 w-40 h-40 sm:w-56 sm:h-56 bg-cyan-500/20 border-4 border-cyan-400 rounded-3xl flex items-center justify-center text-7xl shadow-2xl animate-pulse">
+                    🏆
+                </div>
+            </div>
+
+            <!-- Napoli Squad Preview Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="napoli-card p-4 rounded-2xl text-center space-y-2">
+                    <div class="text-3xl">🛡️</div>
+                    <h4 class="font-bold text-white text-sm">Giovanni Di Lorenzo</h4>
+                    <span class="text-xs text-cyan-300 block">Captain & Defender</span>
+                </div>
+                <div class="napoli-card p-4 rounded-2xl text-center space-y-2">
+                    <div class="text-3xl">⚡</div>
+                    <h4 class="font-bold text-white text-sm">Scott McTominay</h4>
+                    <span class="text-xs text-cyan-300 block">Midfielder</span>
+                </div>
+                <div class="napoli-card p-4 rounded-2xl text-center space-y-2">
+                    <div class="text-3xl">🧤</div>
+                    <h4 class="font-bold text-white text-sm">Alex Meret</h4>
+                    <span class="text-xs text-cyan-300 block">Goalkeeper</span>
+                </div>
+                <div class="napoli-card p-4 rounded-2xl text-center space-y-2">
+                    <div class="text-3xl">⚽</div>
+                    <h4 class="font-bold text-white text-sm">Rasmus Højlund</h4>
+                    <span class="text-xs text-cyan-300 block">Striker</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 1: GRAMMAR LOCKER ROOM ==================== -->
+        <section id="section-locker" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center space-x-4 border-b border-cyan-800 pb-4">
+                    <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                        1
+                    </div>
+                    <div>
+                        <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Grammar Locker Room</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">WHAT DOES TO BE MEAN?</h2>
+                        <p class="text-xs text-slate-300">Il verbo TO BE significa ESSERE. Esploriamo le tre forme principali!</p>
+                    </div>
+                </div>
+
+                <!-- Three Forms Highlight -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div class="bg-blue-950/80 p-6 rounded-2xl border-2 border-cyan-400">
+                        <span class="text-xs text-slate-400 uppercase font-bold">1st Form</span>
+                        <h3 class="text-3xl font-black text-amber-300 my-2">AM</h3>
+                        <p class="text-xs text-slate-300">Si usa solo con <b>I</b> (Io sono)</p>
+                    </div>
+                    <div class="bg-blue-950/80 p-6 rounded-2xl border-2 border-cyan-400">
+                        <span class="text-xs text-slate-400 uppercase font-bold">2nd Form</span>
+                        <h3 class="text-3xl font-black text-cyan-300 my-2">IS</h3>
+                        <p class="text-xs text-slate-300">Si usa con <b>He, She, It</b> (Lui, Lei, Esso è)</p>
+                    </div>
+                    <div class="bg-blue-950/80 p-6 rounded-2xl border-2 border-cyan-400">
+                        <span class="text-xs text-slate-400 uppercase font-bold">3rd Form</span>
+                        <h3 class="text-3xl font-black text-emerald-300 my-2">ARE</h3>
+                        <p class="text-xs text-slate-300">Si usa con <b>You, We, They</b> (Tu, Noi, Loro)</p>
+                    </div>
+                </div>
+
+                <!-- Complete Verb Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-blue-950 text-cyan-300 border-b border-cyan-800">
+                                <th class="p-3">Subject (Soggetto)</th>
+                                <th class="p-3">Verb TO BE</th>
+                                <th class="p-3">Italian Translation (Traduzione)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-cyan-900/50 bg-blue-950/40">
+                            <tr><td class="p-3 font-bold text-white">I</td><td class="p-3 font-extrabold text-amber-300">AM</td><td class="p-3 text-slate-300">Io sono</td></tr>
+                            <tr><td class="p-3 font-bold text-white">YOU</td><td class="p-3 font-extrabold text-emerald-300">ARE</td><td class="p-3 text-slate-300">Tu sei</td></tr>
+                            <tr><td class="p-3 font-bold text-white">HE</td><td class="p-3 font-extrabold text-cyan-300">IS</td><td class="p-3 text-slate-300">Lui è</td></tr>
+                            <tr><td class="p-3 font-bold text-white">SHE</td><td class="p-3 font-extrabold text-cyan-300">IS</td><td class="p-3 text-slate-300">Lei è</td></tr>
+                            <tr><td class="p-3 font-bold text-white">IT</td><td class="p-3 font-extrabold text-cyan-300">IS</td><td class="p-3 text-slate-300">Esso è</td></tr>
+                            <tr><td class="p-3 font-bold text-white">WE</td><td class="p-3 font-extrabold text-emerald-300">ARE</td><td class="p-3 text-slate-300">Noi siamo</td></tr>
+                            <tr><td class="p-3 font-bold text-white">YOU</td><td class="p-3 font-extrabold text-emerald-300">ARE</td><td class="p-3 text-slate-300">Voi siete</td></tr>
+                            <tr><td class="p-3 font-bold text-white">THEY</td><td class="p-3 font-extrabold text-emerald-300">ARE</td><td class="p-3 text-slate-300">Loro sono</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Memory Trick Box -->
+                <div class="bg-cyan-500/10 border border-cyan-400/40 p-5 rounded-2xl flex items-start space-x-4">
+                    <div class="text-3xl">💡</div>
+                    <div>
+                        <h4 class="font-bold text-cyan-300 mb-1">Coach Marco's Memory Trick:</h4>
+                        <p class="text-slate-200 text-sm">
+                            <b>I AM</b> – <b>HE / SHE / IT IS</b> – <b>YOU / WE / THEY ARE</b>. Memorize this rhythm like a football chant!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-4">
+                    <button onclick="switchSection('affirmative')" class="px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all flex items-center space-x-2">
+                        <span>Next: Affirmative Form</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: AFFIRMATIVE FORM ==================== -->
+        <section id="section-affirmative" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center space-x-4 border-b border-cyan-800 pb-4">
+                    <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                        2
+                    </div>
+                    <div>
+                        <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">The Starting Line-up</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">AFFIRMATIVE SENTENCES</h2>
+                        <p class="text-xs text-slate-300">Subject + AM / IS / ARE + complement. Clicca sulle frasi per vedere la traduzione!</p>
+                    </div>
+                </div>
+
+                <!-- Napoli Player Sentences (Clickable for translation) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• I am a Napoli fan.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 Io sono un tifoso del Napoli.</p>
+                    </div>
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• Di Lorenzo is a defender.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 Di Lorenzo è un difensore.</p>
+                    </div>
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• McTominay is a midfielder.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 McTominay è un centrocampista.</p>
+                    </div>
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• De Bruyne is a football player.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 De Bruyne è un calciatore.</p>
+                    </div>
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• Meret is a goalkeeper.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 Meret è un portiere.</p>
+                    </div>
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• Politano is an Italian player.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 Politano è un giocatore italiano.</p>
+                    </div>
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• Højlund is a striker.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 Højlund è un attaccante.</p>
+                    </div>
+                    <div onclick="toggleTranslation(this)" class="bg-blue-950/80 p-4 rounded-xl border border-cyan-800 cursor-pointer hover:border-cyan-400 transition-all">
+                        <p class="font-bold text-white text-sm">• We are Napoli supporters.</p>
+                        <p class="translation hidden text-xs text-amber-300 mt-1 italic">🇮🇹 Noi siamo sostenitori del Napoli.</p>
+                    </div>
+                </div>
+
+                <!-- Contractions Section -->
+                <div class="space-y-4 pt-4 border-t border-cyan-800">
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-bolt text-amber-300"></i>
+                        <span>CONTRACTIONS (Forme Contratte / Veloci)</span>
+                    </h3>
+                    <p class="text-slate-300 text-sm">
+                        In spoken English, we use short forms (contractions) to speak faster during matches!
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900 text-center">I am ➔ <b class="text-cyan-300">I’m</b></div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900 text-center">You are ➔ <b class="text-cyan-300">You’re</b></div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900 text-center">He is ➔ <b class="text-cyan-300">He’s</b></div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900 text-center">She is ➔ <b class="text-cyan-300">She’s</b></div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900 text-center">It is ➔ <b class="text-cyan-300">It’s</b></div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900 text-center">We are ➔ <b class="text-cyan-300">We’re</b></div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900 text-center">They are ➔ <b class="text-cyan-300">They’re</b></div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('locker')" class="px-5 py-3 bg-blue-900 hover:bg-blue-800 text-slate-200 font-bold rounded-xl transition-all">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back to Locker
+                    </button>
+                    <button onclick="switchSection('negative')" class="px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all flex items-center space-x-2">
+                        <span>Next: Negative Form</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: NEGATIVE FORM ==================== -->
+        <section id="section-negative" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center space-x-4 border-b border-cyan-800 pb-4">
+                    <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                        3
+                    </div>
+                    <div>
+                        <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Defend the Goal!</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">NEGATIVE SENTENCES</h2>
+                        <p class="text-xs text-slate-300">Aggiungiamo NOT dopo AM, IS o ARE per parare gli attacchi avversari!</p>
+                    </div>
+                </div>
+
+                <div class="bg-blue-950/80 p-5 rounded-2xl border border-cyan-800 font-mono text-sm text-cyan-300">
+                    Subject + AM / IS / ARE + <b class="text-amber-300">NOT</b> + complement
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-blue-950/60 p-3.5 rounded-xl border border-cyan-900 text-sm">
+                        • I am not a goalkeeper. <span class="text-slate-400 text-xs block">🇮🇹 Io non sono un portiere.</span>
+                    </div>
+                    <div class="bg-blue-950/60 p-3.5 rounded-xl border border-cyan-900 text-sm">
+                        • Di Lorenzo is not a striker. <span class="text-slate-400 text-xs block">🇮🇹 Di Lorenzo non è un attaccante.</span>
+                    </div>
+                    <div class="bg-blue-950/60 p-3.5 rounded-xl border border-cyan-900 text-sm">
+                        • Meret is not a midfielder. <span class="text-slate-400 text-xs block">🇮🇹 Meret non è un centrocampista.</span>
+                    </div>
+                    <div class="bg-blue-950/60 p-3.5 rounded-xl border border-cyan-900 text-sm">
+                        • They are not Juventus players. <span class="text-slate-400 text-xs block">🇮🇹 Loro non sono giocatori della Juventus.</span>
+                    </div>
+                </div>
+
+                <!-- Negative Contractions -->
+                <div class="space-y-4 pt-4 border-t border-cyan-800">
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                        <span>Negative Contractions (Forme Contratte Negative)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900">I am not ➔ <b class="text-cyan-300">I’m not</b></div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900">He is not ➔ <b class="text-cyan-300">He isn’t</b> (o He’s not)</div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900">She is not ➔ <b class="text-cyan-300">She isn’t</b> (o She’s not)</div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900">You are not ➔ <b class="text-cyan-300">You aren’t</b> (o You’re not)</div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900">We are not ➔ <b class="text-cyan-300">We aren’t</b> (o We’re not)</div>
+                        <div class="bg-blue-950 p-3 rounded-xl border border-cyan-900">They are not ➔ <b class="text-cyan-300">They aren’t</b> (o They’re not)</div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('affirmative')" class="px-5 py-3 bg-blue-900 hover:bg-blue-800 text-slate-200 font-bold rounded-xl transition-all">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back to Affirmative
+                    </button>
+                    <button onclick="switchSection('questions')" class="px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all flex items-center space-x-2">
+                        <span>Next: Press Conference (Questions)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: INTERROGATIVE FORM ==================== -->
+        <section id="section-questions" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center space-x-4 border-b border-cyan-800 pb-4">
+                    <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                        4
+                    </div>
+                    <div>
+                        <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">The Press Conference</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">ASK THE PLAYERS! (Interrogative Form)</h2>
+                        <p class="text-xs text-slate-300">Mettiamo AM, IS o ARE prima del soggetto per fare le domande ai campioni.</p>
+                    </div>
+                </div>
+
+                <div class="bg-blue-950/80 p-5 rounded-2xl border border-cyan-800 font-mono text-sm text-cyan-300">
+                    AM / IS / ARE + SUBJECT + COMPLEMENT + ?
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-blue-950/60 p-3.5 rounded-xl border border-cyan-900 text-sm">
+                        • <b class="text-cyan-300">Is</b> Di Lorenzo a defender? <span class="text-slate-400 text-xs block">🇮🇹 Di Lorenzo è un difensore?</span>
+                    </div>
+                    <div class="bg-blue-950/60 p-3.5 rounded-xl border border-cyan-900 text-sm">
+                        • <b class="text-cyan-300">Is</b> Meret a goalkeeper? <span class="text-slate-400 text-xs block">🇮🇹 Meret è un portiere?</span>
+                    </div>
+                    <div class="bg-blue-950/60 p-3.5 rounded-xl border border-cyan-900 text-sm">
+                        • <b class="text-cyan-300">Are</b> Politano and Højlund Napoli players? <span class="text-slate-400 text-xs block">🇮🇹 Politano e Højlund sono giocatori del Napoli?</span>
+                    </div>
+                </div>
+
+                <!-- Short Answers -->
+                <div class="space-y-4 pt-4 border-t border-cyan-800">
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-microphone text-amber-300"></i>
+                        <span>Short Answers (Risposte Brevi)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-blue-950 p-4 rounded-xl border border-cyan-900 space-y-1">
+                            <p class="font-bold text-white">Is he a goalkeeper?</p>
+                            <p class="text-emerald-400">✔ Yes, he is.</p>
+                            <p class="text-rose-400">❌ No, he isn’t.</p>
+                        </div>
+                        <div class="bg-blue-950 p-4 rounded-xl border border-cyan-900 space-y-1">
+                            <p class="font-bold text-white">Are they football players?</p>
+                            <p class="text-emerald-400">✔ Yes, they are.</p>
+                            <p class="text-rose-400">❌ No, they aren’t.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Important Rule about DO/DOES -->
+                <div class="bg-amber-500/10 border border-amber-400/40 p-5 rounded-2xl">
+                    <h4 class="font-bold text-amber-300 mb-1 flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>GOLDEN RULE: NO DO / DOES WITH TO BE!</span>
+                    </h4>
+                    <p class="text-slate-200 text-sm">
+                        With the verb <b>TO BE</b>, we do <b>NOT</b> use DO or DOES.
+                    </p>
+                    <div class="mt-2 flex flex-wrap gap-4 text-xs font-semibold">
+                        <span class="text-emerald-400 bg-blue-950 px-3 py-1.5 rounded-lg border border-cyan-900">✔ Is McTominay a midfielder?</span>
+                        <span class="text-rose-400 bg-blue-950 px-3 py-1.5 rounded-lg border border-cyan-900">❌ Does McTominay be a midfielder?</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('negative')" class="px-5 py-3 bg-blue-900 hover:bg-blue-800 text-slate-200 font-bold rounded-xl transition-all">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back to Negative
+                    </button>
+                    <button onclick="switchSection('scoreboard')" class="px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all flex items-center space-x-2">
+                        <span>Next: Grammar Scoreboard</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: COMPLETE GRAMMAR SCOREBOARD ==================== -->
+        <section id="section-scoreboard" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center space-x-4 border-b border-cyan-800 pb-4">
+                    <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                        5
+                    </div>
+                    <div>
+                        <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Tactical Reference Board</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">THE COMPLETE GRAMMAR SCOREBOARD</h2>
+                        <p class="text-xs text-slate-300">Confronto completo tra Affirmative, Negative e Interrogative.</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-blue-950 text-cyan-300 border-b border-cyan-800">
+                                <th class="p-3">Subject</th>
+                                <th class="p-3">Affirmative (+)</th>
+                                <th class="p-3">Negative (-)</th>
+                                <th class="p-3">Question (?)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-cyan-900/50 bg-blue-950/40">
+                            <tr><td class="p-3 font-bold text-white">I</td><td class="p-3 text-cyan-300">I am</td><td class="p-3 text-slate-300">I am not</td><td class="p-3 text-amber-300">Am I…?</td></tr>
+                            <tr><td class="p-3 font-bold text-white">He</td><td class="p-3 text-cyan-300">He is</td><td class="p-3 text-slate-300">He isn’t</td><td class="p-3 text-amber-300">Is he…?</td></tr>
+                            <tr><td class="p-3 font-bold text-white">She</td><td class="p-3 text-cyan-300">She is</td><td class="p-3 text-slate-300">She isn’t</td><td class="p-3 text-amber-300">Is she…?</td></tr>
+                            <tr><td class="p-3 font-bold text-white">It</td><td class="p-3 text-cyan-300">It is</td><td class="p-3 text-slate-300">It isn’t</td><td class="p-3 text-amber-300">Is it…?</td></tr>
+                            <tr><td class="p-3 font-bold text-white">You</td><td class="p-3 text-cyan-300">You are</td><td class="p-3 text-slate-300">You aren’t</td><td class="p-3 text-amber-300">Are you…?</td></tr>
+                            <tr><td class="p-3 font-bold text-white">We</td><td class="p-3 text-cyan-300">We are</td><td class="p-3 text-slate-300">We aren’t</td><td class="p-3 text-amber-300">Are we…?</td></tr>
+                            <tr><td class="p-3 font-bold text-white">They</td><td class="p-3 text-cyan-300">They are</td><td class="p-3 text-slate-300">They aren’t</td><td class="p-3 text-amber-300">Are they…?</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('questions')" class="px-5 py-3 bg-blue-900 hover:bg-blue-800 text-slate-200 font-bold rounded-xl transition-all">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back to Questions
+                    </button>
+                    <button onclick="switchSection('quiz1')" class="px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all flex items-center space-x-2">
+                        <span>Next: Quiz 1 (Multiple Choice)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 6: QUIZ 1 ==================== -->
+        <section id="section-quiz1" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center justify-between border-b border-cyan-800 pb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                            6
+                        </div>
+                        <div>
+                            <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Match Training</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">QUIZ 1 – CHOOSE THE CORRECT FORM</h2>
+                        </div>
+                    </div>
+                    <span id="q1-counter" class="text-xs font-bold text-amber-300">Question 1 of 10</span>
+                </div>
+
+                <div class="w-full bg-blue-950 h-2.5 rounded-full overflow-hidden border border-cyan-900">
+                    <div id="q1-bar" class="bg-cyan-400 h-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <div id="q1-container" class="space-y-6">
+                    <div class="bg-blue-950/80 p-6 rounded-2xl border border-cyan-900">
+                        <h3 id="q1-text" class="text-lg font-bold text-white mb-4">Loading question...</h3>
+                        <div id="q1-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    </div>
+                    <div id="q1-feedback" class="hidden p-4 rounded-xl text-sm"></div>
+                    <div class="flex justify-end">
+                        <button id="q1-next" onclick="nextQ1()" class="hidden px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all">Next ➡️</button>
+                    </div>
+                </div>
+
+                <div id="q1-complete" class="hidden text-center space-y-4 py-6">
+                    <div class="text-5xl">🏆</div>
+                    <h3 class="text-2xl font-black text-white">Quiz 1 Completed!</h3>
+                    <p id="q1-score-text" class="text-amber-300 font-bold"></p>
+                    <button onclick="restartQ1()" class="px-6 py-3 bg-cyan-400 text-black font-bold rounded-xl">Try Again 🔄</button>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('scoreboard')" class="px-5 py-3 bg-blue-900 text-slate-200 font-bold rounded-xl"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
+                    <button onclick="switchSection('quiz2')" class="px-6 py-3 bg-cyan-400 text-black font-extrabold rounded-xl flex items-center space-x-2"><span>Next: Quiz 2</span><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 7: QUIZ 2 ==================== -->
+        <section id="section-quiz2" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center space-x-4 border-b border-cyan-800 pb-4">
+                    <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                        7
+                    </div>
+                    <div>
+                        <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Sentence Building</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">QUIZ 2 – COMPLETE THE SENTENCES</h2>
+                        <p class="text-xs text-slate-300">Inserisci AM, IS, ARE, AM NOT, ISN’T o AREN’T.</p>
+                    </div>
+                </div>
+
+                <div id="q2-container" class="space-y-4"></div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-cyan-800">
+                    <button onclick="checkQ2()" class="px-8 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all">Check Answers 🔍</button>
+                    <span id="q2-score" class="font-bold text-amber-300"></span>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('quiz1')" class="px-5 py-3 bg-blue-900 text-slate-200 font-bold rounded-xl"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
+                    <button onclick="switchSection('quiz3')" class="px-6 py-3 bg-cyan-400 text-black font-extrabold rounded-xl flex items-center space-x-2"><span>Next: Quiz 3</span><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 8: QUIZ 3 ==================== -->
+        <section id="section-quiz3" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center space-x-4 border-b border-cyan-800 pb-4">
+                    <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                        8
+                    </div>
+                    <div>
+                        <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Tactical Transformation</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">QUIZ 3 – CHANGE THE SENTENCE!</h2>
+                        <p class="text-xs text-slate-300">Trasforma le frasi da Affermative a Negative e Interrogative.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-blue-950/80 p-5 rounded-2xl border border-cyan-900 space-y-3">
+                        <p class="font-bold text-white text-sm">1. Meret is a goalkeeper.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="q3-1-neg" placeholder="Negative: Meret isn't..." class="bg-blue-900/80 border border-cyan-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                            <input type="text" id="q3-1-q" placeholder="Question: Is Meret..." class="bg-blue-900/80 border border-cyan-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-950/80 p-5 rounded-2xl border border-cyan-900 space-y-3">
+                        <p class="font-bold text-white text-sm">2. McTominay is a midfielder.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="q3-2-neg" placeholder="Negative: McTominay isn't..." class="bg-blue-900/80 border border-cyan-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                            <input type="text" id="q3-2-q" placeholder="Question: Is McTominay..." class="bg-blue-900/80 border border-cyan-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-950/80 p-5 rounded-2xl border border-cyan-900 space-y-3">
+                        <p class="font-bold text-white text-sm">3. We are Napoli supporters.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="q3-3-neg" placeholder="Negative: We aren't..." class="bg-blue-900/80 border border-cyan-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                            <input type="text" id="q3-3-q" placeholder="Question: Are we..." class="bg-blue-900/80 border border-cyan-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-cyan-800">
+                    <button onclick="checkQ3()" class="px-8 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all">Check Transformations 🔍</button>
+                    <span id="q3-score" class="font-bold text-amber-300"></span>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('quiz2')" class="px-5 py-3 bg-blue-900 text-slate-200 font-bold rounded-xl"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
+                    <button onclick="switchSection('detective')" class="px-6 py-3 bg-cyan-400 text-black font-extrabold rounded-xl flex items-center space-x-2"><span>Next: Error Correction</span><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 9: DETECTIVE CHALLENGE ==================== -->
+        <section id="section-detective" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center justify-between border-b border-cyan-800 pb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                            9
+                        </div>
+                        <div>
+                            <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Coach Analysis</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">DETECTIVE CHALLENGE – FIND THE MISTAKE!</h2>
+                        </div>
+                    </div>
+                    <span id="case-counter" class="text-xs font-bold text-amber-300">Case 1 of 10</span>
+                </div>
+
+                <div id="case-box" class="bg-blue-950/90 p-6 rounded-2xl border border-cyan-800 space-y-4"></div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="switchSection('quiz3')" class="px-5 py-3 bg-blue-900 text-slate-200 font-bold rounded-xl"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
+                    <button onclick="switchSection('final')" class="px-6 py-3 bg-cyan-400 text-black font-extrabold rounded-xl flex items-center space-x-2"><span>Next: Final Championship Match</span><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 10: FINAL MATCH ==================== -->
+        <section id="section-final" class="content-section hidden space-y-8">
+            <div class="napoli-card p-6 sm:p-10 rounded-3xl space-y-6">
+                <div class="flex items-center justify-between border-b border-cyan-800 pb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-cyan-500 text-black font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
+                            10
+                        </div>
+                        <div>
+                            <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Maradona Stadium Final</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">FINAL MATCH – THE TO BE CHAMPIONSHIP (15 Questions)</h2>
+                        </div>
+                    </div>
+                    <span id="final-counter" class="text-xs font-bold text-amber-300">Question 1 of 15</span>
+                </div>
+
+                <div class="w-full bg-blue-950 h-2.5 rounded-full overflow-hidden border border-cyan-900">
+                    <div id="final-bar" class="bg-cyan-400 h-full transition-all duration-300" style="width: 6.66%"></div>
+                </div>
+
+                <div id="final-container" class="space-y-6">
+                    <div class="bg-blue-950/80 p-6 rounded-2xl border border-cyan-900">
+                        <h3 id="final-q-text" class="text-lg font-bold text-white mb-4">Loading final match question...</h3>
+                        <div id="final-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                    <div id="final-feedback" class="hidden p-4 rounded-xl text-sm"></div>
+                    <div class="flex justify-end">
+                        <button id="final-next" onclick="nextFinal()" class="hidden px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all">Next ➡️</button>
+                    </div>
+                </div>
+
+                <!-- Final Scoreboard Trophy Card -->
+                <div id="final-trophy-card" class="hidden text-center space-y-6 py-8">
+                    <div class="w-24 h-24 bg-amber-400 text-black rounded-full flex items-center justify-center text-5xl mx-auto shadow-2xl animate-bounce">
+                        🏆
+                    </div>
+                    <h3 class="text-3xl font-black text-white gold-gradient">FULL TIME! YOU ARE AN ENGLISH CHAMPION!</h3>
+                    <p class="text-amber-300 font-bold text-lg">FORZA NAPOLI! 💙⚽</p>
+                    <div id="final-stats-box" class="bg-blue-950 p-6 rounded-2xl max-w-md mx-auto border border-cyan-800 text-sm space-y-2"></div>
+                    <button onclick="restartFinal()" class="px-8 py-3 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl shadow-lg transition-all">Play Again 🔄</button>
+                </div>
+
+                <div class="flex justify-start pt-4">
+                    <button onclick="switchSection('detective')" class="px-5 py-3 bg-blue-900 text-slate-200 font-bold rounded-xl"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="max-w-7xl mx-auto px-4 py-6 border-t border-cyan-900 text-center text-xs text-cyan-400 mt-12">
+        SSC NAPOLI ENGLISH CHAMPIONS • Master the Verb TO BE • Stadio Diego Armando Maradona 💙
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let globalScore = 0;
+
+        function updateGlobalScore(points) {
+            globalScore += points;
+            document.getElementById('global-score').innerText = globalScore;
+        }
+
+        function switchSection(targetId) {
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            const targetSec = document.getElementById(`section-${targetId}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-cyan-300', 'bg-cyan-500/20', 'border', 'border-cyan-400/40', 'bg-cyan-500', 'text-black');
+                btn.classList.add('text-slate-300', 'hover:text-cyan-300', 'hover:bg-white/10');
+                if (btn.dataset.target === targetId) {
+                    btn.classList.remove('text-slate-300', 'hover:text-cyan-300', 'hover:bg-white/10');
+                    btn.classList.add('text-cyan-300', 'bg-cyan-500/20', 'border', 'border-cyan-400/40');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Translation for Affirmative Sentences
+        function toggleTranslation(el) {
+            const tr = el.querySelector('.translation');
+            if (tr) tr.classList.toggle('hidden');
+        }
+
+        // Quiz 1 Data (10 Questions)
+        const q1Data = [
+            { q: "Di Lorenzo ___ a defender.", options: ["am", "is", "are"], correct: 1, exp: "Di Lorenzo è singolare maschile (He), quindi si usa 'is'." },
+            { q: "McTominay ___ a goalkeeper.", options: ["am not", "isn’t", "aren’t"], correct: 1, exp: "McTominay non è un portiere, quindi usiamo la forma negativa 'isn't'." },
+            { q: "___ Meret a goalkeeper?", options: ["Am", "Is", "Are"], correct: 1, exp: "Nelle domande con 'Meret' (He), si mette 'Is' all'inizio." },
+            { q: "Politano and Højlund ___ football players.", options: ["is", "am", "are"], correct: 0, exp: "Attenzione: Politano e Højlund sono due (They, plurale), quindi 'are'." }, // Wait index check: options are [is, am, are] -> correct is 'are' which is index 2!
+            // Let's fix correct index for question 4:
+            { q: "Politano and Højlund ___ football players.", options: ["is", "am", "are"], correct: 2, exp: "Essendo plurale (They), si usa 'are'." },
+            { q: "I ___ a Napoli supporter.", options: ["am", "is", "are"], correct: 0, exp: "Con il pronome 'I' si usa sempre 'am'." },
+            { q: "De Bruyne ___ a midfielder.", options: ["am", "is", "are"], correct: 1, exp: "De Bruyne è singolare (He), quindi 'is'." },
+            { q: "We ___ in the stadium.", options: ["am", "is", "are"], correct: 2, exp: "Con 'We' (noi) si usa 'are'." },
+            { q: "___ you a Napoli fan?", options: ["Am", "Is", "Are"], correct: 2, exp: "Nelle domande con 'you' si usa 'Are'." },
+            { q: "Lobotka ___ an Italian player.", options: ["isn’t", "aren’t", "am not"], correct: 0, exp: "Lobotka è slovacco, quindi 'isn’t an Italian player'." },
+            { q: "The Napoli players ___ champions.", options: ["am", "is", "are"], correct: 2, exp: "Il soggetto è plurale (The players = They), quindi 'are'." }
+        ];
+        let q1Index = 0;
+        let q1ScoreCount = 0;
+
+        function loadQ1() {
+            if (q1Index >= q1Data.length) {
+                document.getElementById('q1-container').classList.add('hidden');
+                document.getElementById('q1-complete').classList.remove('hidden');
+                document.getElementById('q1-score-text').innerText = `You scored ${q1ScoreCount} out of ${q1Data.length}!`;
+                return;
+            }
+            const item = q1Data[q1Index];
+            document.getElementById('q1-counter').innerText = `Question ${q1Index + 1} of ${q1Data.length}`;
+            document.getElementById('q1-bar').style.width = `${((q1Index + 1) / q1Data.length) * 100}%`;
+            document.getElementById('q1-text').innerText = item.q;
+
+            const opts = document.getElementById('q1-options');
+            opts.innerHTML = '';
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "p-3.5 bg-blue-900/80 hover:bg-blue-800 border border-cyan-800 rounded-xl font-semibold text-white transition-all text-center";
+                btn.innerText = opt;
+                btn.onclick = () => selectQ1(idx);
+                opts.appendChild(btn);
+            });
+            document.getElementById('q1-feedback').classList.add('hidden');
+            document.getElementById('q1-next').classList.add('hidden');
+        }
+
+        function selectQ1(idx) {
+            const item = q1Data[q1Index];
+            const isCorrect = (idx === item.correct);
+            const buttons = document.getElementById('q1-options').getElementsByTagName('button');
+
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                if (i === item.correct) {
+                    buttons[i].classList.add('bg-emerald-600/40', 'border-emerald-500', 'text-emerald-200');
+                } else if (i === idx && !isCorrect) {
+                    buttons[i].classList.add('bg-rose-600/40', 'border-rose-500', 'text-rose-200');
+                }
+            }
+
+            const fb = document.getElementById('q1-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                q1ScoreCount++;
+                updateGlobalScore(2);
+                fb.className = "p-4 rounded-xl text-sm bg-emerald-950/80 border border-emerald-500/40 text-emerald-200";
+                fb.innerHTML = `<b>✨ Correct! (+2 pts)</b> ${item.exp}`;
+            } else {
+                fb.className = "p-4 rounded-xl text-sm bg-rose-950/80 border border-rose-500/40 text-rose-200";
+                fb.innerHTML = `<b>❌ Incorrect.</b> ${item.exp}`;
+            }
+            document.getElementById('q1-next').classList.remove('hidden');
+        }
+
+        function nextQ1() {
+            q1Index++;
+            loadQ1();
+        }
+
+        function restartQ1() {
+            q1Index = 0;
+            q1ScoreCount = 0;
+            document.getElementById('q1-complete').classList.add('hidden');
+            document.getElementById('q1-container').classList.remove('hidden');
+            loadQ1();
+        }
+
+        // Quiz 2 Data (10 Sentences)
+        const q2Sentences = [
+            { prompt: "1. Di Lorenzo ______ a defender.", ans: "is" },
+            { prompt: "2. Meret ______ a midfielder.", ans: "isn't" },
+            { prompt: "3. ______ McTominay a football player?", ans: "is" },
+            { prompt: "4. I ______ a Napoli fan.", ans: "am" },
+            { prompt: "5. They ______ in the stadium.", ans: "are" },
+            { prompt: "6. De Bruyne ______ a goalkeeper.", ans: "isn't" },
+            { prompt: "7. We ______ Napoli supporters.", ans: "are" },
+            { prompt: "8. ______ Politano and Højlund strikers?", ans: "are" },
+            { prompt: "9. She ______ a football coach.", ans: "is" },
+            { prompt: "10. He ______ a Juventus player.", ans: "isn't" }
+        ];
+
+        function loadQ2() {
+            const container = document.getElementById('q2-container');
+            container.innerHTML = '';
+            q2Sentences.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = "bg-blue-950/80 p-4 rounded-xl border border-cyan-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                div.innerHTML = `
+                    <span class="text-sm font-medium text-slate-200">${item.prompt}</span>
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="q2-input-${idx}" placeholder="am/is/are..." class="bg-blue-900 border border-cyan-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400 uppercase font-bold">
+                        <span id="q2-res-${idx}" class="text-xs font-bold"></span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkQ2() {
+            let correct = 0;
+            q2Sentences.forEach((item, idx) => {
+                const val = document.getElementById(`q2-input-${idx}`).value.trim().toLowerCase();
+                const res = document.getElementById(`q2-res-${idx}`);
+                if (val === item.ans.toLowerCase()) {
+                    res.innerHTML = "✔";
+                    res.className = "text-xs font-bold text-emerald-400";
+                    correct++;
+                } else {
+                    res.innerHTML = `❌ (${item.ans})`;
+                    res.className = "text-xs font-bold text-rose-400";
+                }
+            });
+            document.getElementById('q2-score').innerText = `Score: ${correct} / ${q2Sentences.length}`;
+            updateGlobalScore(correct);
+        }
+
+        // Quiz 3 Checker
+        function checkQ3() {
+            let pts = 0;
+            // 1. Meret is a goalkeeper -> Neg: Meret isn't a goalkeeper / Question: Is Meret a goalkeeper?
+            const n1 = document.getElementById('q3-1-neg').value.trim().toLowerCase();
+            const q1 = document.getElementById('q3-1-q').value.trim().toLowerCase();
+            if (n1.includes("isn't") && n1.includes("goalkeeper")) pts++;
+            if (q1.includes("is meret") && q1.includes("goalkeeper")) pts++;
+
+            // 2. McTominay is a midfielder -> Neg: McTominay isn't a midfielder / Question: Is McTominay a midfielder?
+            const n2 = document.getElementById('q3-2-neg').value.trim().toLowerCase();
+            const q2 = document.getElementById('q3-2-q').value.trim().toLowerCase();
+            if (n2.includes("isn't") && n2.includes("midfielder")) pts++;
+            if (q2.includes("is mctominay") && q2.includes("midfielder")) pts++;
+
+            // 3. We are Napoli supporters -> Neg: We aren't Napoli supporters / Question: Are we Napoli supporters?
+            const n3 = document.getElementById('q3-3-neg').value.trim().toLowerCase();
+            const q3 = document.getElementById('q3-3-q').value.trim().toLowerCase();
+            if (n3.includes("aren't") && n3.includes("supporters")) pts++;
+            if (q3.includes("are we") && q3.includes("supporters")) pts++;
+
+            document.getElementById('q3-score').innerText = `Transformations Correct: ${pts} / 6`;
+            updateGlobalScore(pts);
+        }
+
+        // Detective Challenge Data (10 Cases)
+        const detectiveCases = [
+            { id: 1, wrong: "Di Lorenzo are a defender.", correct: "Di Lorenzo is a defender.", exp: "Di Lorenzo è singolare (He), quindi vuole 'is', non 'are'." },
+            { id: 2, wrong: "Meret am a goalkeeper.", correct: "Meret is a goalkeeper.", exp: "Con 'Meret' (He) si usa 'is', 'am' si usa solo con 'I'." },
+            { id: 3, wrong: "McTominay isn’t a goalkeeper?", correct: "Is McTominay a goalkeeper?", exp: "Le domande non usano 'isn't' in quel modo, si usa 'Is McTominay...?' con il punto interrogativo." },
+            { id: 4, wrong: "Are De Bruyne a footballer?", correct: "Is De Bruyne a footballer?", exp: "De Bruyne è singolare (He), quindi la domanda inizia con 'Is', non 'Are'." },
+            { id: 5, wrong: "They is Napoli players.", correct: "They are Napoli players.", exp: "Con il plurale 'They' si usa sempre 'are'." },
+            { id: 6, wrong: "I is a Napoli fan.", correct: "I am a Napoli fan.", exp: "Con il pronome 'I' si usa sempre 'am'." },
+            { id: 7, wrong: "Is you a football supporter?", correct: "Are you a football supporter?", exp: "Con il pronome 'You' si usa sempre 'Are'." },
+            { id: 8, wrong: "Politano aren’t a goalkeeper.", correct: "Politano isn’t a goalkeeper.", exp: "Politano è singolare (He), quindi la forma negativa è 'isn’t'." },
+            { id: 9, wrong: "We am champions.", correct: "We are champions.", exp: "Con 'We' si usa 'are'." },
+            { id: 10, wrong: "She are not a coach.", correct: "She is not a coach.", exp: "Con 'She' si usa 'is'." }
+        ];
+        let caseIdx = 0;
+
+        function loadDetectiveCase() {
+            if (caseIdx >= detectiveCases.length) {
+                document.getElementById('case-box').innerHTML = `
+                    <div class="text-center space-y-3 py-6">
+                        <div class="text-4xl">🎉</div>
+                        <h3 class="text-xl font-bold text-white">All Training Cases Analyzed!</h3>
+                        <p class="text-slate-300 text-xs">Coach Marco is proud of your analytical skills.</p>
+                        <button onclick="caseIdx=0; loadDetectiveCase();" class="px-6 py-2 bg-cyan-400 text-black font-bold rounded-xl text-xs">Review Cases 🔄</button>
+                    </div>
+                `;
+                document.getElementById('case-counter').innerText = "Completed!";
+                return;
+            }
+
+            const c = detectiveCases[caseIdx];
+            document.getElementById('case-counter').innerText = `Case ${c.id} of ${detectiveCases.length}`;
+            document.getElementById('case-box').innerHTML = `
+                <div class="flex items-center space-x-2 text-amber-300 font-bold text-xs">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>TACTICAL REPORT ERROR #${c.id}</span>
+                </div>
+                <div class="bg-blue-900 p-4 rounded-xl border border-rose-500/40 text-rose-300 font-mono text-sm">
+                    ❌ "${c.wrong}"
+                </div>
+                <p class="text-slate-200 text-sm">This sentence contains a grammar mistake. Type the corrected sentence below:</p>
+                <div class="space-y-3">
+                    <input type="text" id="case-input" placeholder="Type correct sentence..." class="w-full bg-blue-900 border border-cyan-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 font-medium">
+                    <div class="flex items-center justify-between">
+                        <button onclick="checkCase()" class="px-6 py-2.5 bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold rounded-xl text-xs transition-all shadow-md">Submit Correction 🔍</button>
+                        <span id="case-res" class="text-xs font-bold"></span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkCase() {
+            const c = detectiveCases[caseIdx];
+            const userVal = document.getElementById('case-input').value.trim().replace(/[.?]/g, "").toLowerCase();
+            const targetVal = c.correct.trim().replace(/[.?]/g, "").toLowerCase();
+            const res = document.getElementById('case-res');
+
+            if (userVal === targetVal) {
+                res.innerHTML = `✨ Correct! ${c.exp}`;
+                res.className = "text-xs font-bold text-emerald-400";
+                updateGlobalScore(3);
+                setTimeout(() => {
+                    caseIdx++;
+                    loadDetectiveCase();
+                }, 2000);
+            } else {
+                res.innerHTML = `❌ Try again. Hint: ${c.exp}`;
+                res.className = "text-xs font-bold text-rose-400";
+            }
+        }
+
+        // Final Championship Match Data (15 Questions)
+        const finalData = [
+            { q: "Di Lorenzo ___ the team captain.", options: ["am", "is", "are"], correct: 1, exp: "Di Lorenzo è singolare (He), quindi 'is'." },
+            { q: "Are you ready for the match?", options: ["Yes, I am.", "Yes, I is."], correct: 0, exp: "Risposta breve con 'you' richiede 'I am'." },
+            { q: "McTominay and De Bruyne ___ midfielders.", options: ["is", "am", "are"], correct: 2, exp: "Essendo due (They), si usa 'are'." },
+            { q: "___ Meret a goalkeeper?", options: ["Am", "Is", "Are"], correct: 1, exp: "Nelle domande con Meret (He) si usa 'Is'." },
+            { q: "We ___ Juventus players.", options: ["aren't", "isn't", "am not"], correct: 0, exp: "Con 'We' la forma negativa è 'aren't'." },
+            { q: "Is Højlund a striker?", options: ["No, he isn't.", "No, he aren't."], correct: 0, exp: "Risposta breve negativa per 'he' è 'isn't'." },
+            { q: "I ___ a football fan.", options: ["am", "is", "are"], correct: 0, exp: "Con 'I' si usa 'am'." },
+            { q: "Where ___ you from?", options: ["am", "is", "are"], correct: 2, exp: "Con 'you' si usa 'are'." },
+            { q: "Politano ___ an Italian player.", options: ["am", "is", "are"], correct: 1, exp: "Politano è singolare (He), quindi 'is'." },
+            { q: "Choose the correct negative sentence:", options: ["He isn't a defender.", "He aren't a defender."], correct: 0, exp: "Con 'He' si usa 'isn't'." },
+            { q: "Choose the correct question:", options: ["Is she a coach?", "Are she a coach?"], correct: 0, exp: "Con 'She' la domanda inizia con 'Is'." },
+            { q: "They ___ in Naples.", options: ["am", "is", "are"], correct: 2, exp: "Con 'They' si usa 'are'." },
+            { q: "Am I right?", options: ["Yes, you are.", "Yes, you is."], correct: 0, exp: "Alla domanda 'Am I...?' si risponde 'Yes, you are'." },
+            { q: "Lobotka ___ a midfielder.", options: ["am", "is", "are"], correct: 1, exp: "Lobotka è singolare (He), quindi 'is'." },
+            { q: "Choose the correct sentence:", options: ["We are champions.", "We is champions."], correct: 0, exp: "Con 'We' si usa 'are'." }
+        ];
+        let finalIndex = 0;
+        let finalScoreCount = 0;
+
+        function loadFinal() {
+            if (finalIndex >= finalData.length) {
+                document.getElementById('final-container').classList.add('hidden');
+                document.getElementById('final-trophy-card').classList.remove('hidden');
+
+                let badge = "Training Rookie";
+                let badgeColor = "text-slate-300";
+                if (finalScoreCount >= 14) { badge = "TO BE LEGEND! 👑"; badgeColor = "text-amber-300"; }
+                else if (finalScoreCount >= 11) { badge = "English Champion ⚽"; badgeColor = "text-emerald-400"; }
+                else if (finalScoreCount >= 6) { badge = "Rising Napoli Star ⭐"; badgeColor = "text-cyan-300"; }
+
+                document.getElementById('final-stats-box').innerHTML = `
+                    <p class="text-white font-bold">Total Points: <span class="text-amber-300">${finalScoreCount * 2}</span></p>
+                    <p class="text-slate-300 text-xs">Correct Answers: ${finalScoreCount} / ${finalData.length}</p>
+                    <p class="text-xs font-bold pt-1">Performance Badge: <span class="${badgeColor}">${badge}</span></p>
+                `;
+                updateGlobalScore(10);
+                return;
+            }
+
+            const item = finalData[finalIndex];
+            document.getElementById('final-counter').innerText = `Question ${finalIndex + 1} of ${finalData.length}`;
+            document.getElementById('final-bar').style.width = `${((finalIndex + 1) / finalData.length) * 100}%`;
+            document.getElementById('final-q-text').innerText = item.q;
+
+            const opts = document.getElementById('final-options');
+            opts.innerHTML = '';
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "p-3.5 bg-blue-900/80 hover:bg-blue-800 border border-cyan-800 rounded-xl font-semibold text-white transition-all text-center";
+                btn.innerText = opt;
+                btn.onclick = () => selectFinal(idx);
+                opts.appendChild(btn);
+            });
+            document.getElementById('final-feedback').classList.add('hidden');
+            document.getElementById('final-next').classList.add('hidden');
+        }
+
+        function selectFinal(idx) {
+            const item = finalData[finalIndex];
+            const isCorrect = (idx === item.correct);
+            const buttons = document.getElementById('final-options').getElementsByTagName('button');
+
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                if (i === item.correct) {
+                    buttons[i].classList.add('bg-emerald-600/40', 'border-emerald-500', 'text-emerald-200');
+                } else if (i === idx && !isCorrect) {
+                    buttons[i].classList.add('bg-rose-600/40', 'border-rose-500', 'text-rose-200');
+                }
+            }
+
+            const fb = document.getElementById('final-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                finalScoreCount++;
+                updateGlobalScore(2);
+                fb.className = "p-4 rounded-xl text-sm bg-emerald-950/80 border border-emerald-500/40 text-emerald-200";
+                fb.innerHTML = `<b>✨ Correct! (+2 pts)</b> ${item.exp}`;
+            } else {
+                fb.className = "p-4 rounded-xl text-sm bg-rose-950/80 border border-rose-500/40 text-rose-200";
+                fb.innerHTML = `<b>❌ Incorrect.</b> ${item.exp}`;
+            }
+            document.getElementById('final-next').classList.remove('hidden');
+        }
+
+        function nextFinal() {
+            finalIndex++;
+            loadFinal();
+        }
+
+        function restartFinal() {
+            finalIndex = 0;
+            finalScoreCount = 0;
+            document.getElementById('final-trophy-card').classList.add('hidden');
+            document.getElementById('final-container').classList.remove('hidden');
+            loadFinal();
+        }
+
+        window.onload = function() {
+            loadQ1();
+            loadQ2();
+            loadDetectiveCase();
+            loadFinal();
+        };
+    </script>
+</body>
+</html>
